@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from flask import Flask, send_from_directory
 from flask_cors import CORS
 from src.models.user import db
-from src.models.email_config import EmailConfig
+from src.models.email_config_gmail import EmailConfig
 from src.routes.user import user_bp
 from src.routes.email_routes import email_bp
 
