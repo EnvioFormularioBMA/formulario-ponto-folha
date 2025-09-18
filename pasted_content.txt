@@ -1,0 +1,241 @@
+### **Prompt Aprimorado para Macro Excel: Coleta de Dados Ponto-Folha para Consultor (Foco em Facilidade de Uso e Relatório Automático)**
+
+**Objetivo Central:**
+
+Desenvolver uma macro em Excel que crie uma ferramenta de **duas abas** para coletar e organizar todas as informações necessárias da contabilidade, conforme o manual "Orientacao de Exportacao do Ponto para Folha".
+
+1.  **Aba "Coleta de Dados"**: Será a interface principal, projetada para ser extremamente **fácil de usar e preencher**, guiando o usuário passo a passo na inserção das informações.
+2.  **Aba "Relatório para Consultor"**: Será gerada automaticamente com base nos dados da primeira aba, apresentando um **relatório claro, conciso e pronto para envio** ao consultor de implantação, sem a necessidade de formatação manual.
+
+**Usuário-Alvo:**
+
+Profissionais administrativos ou de RH que precisam reunir dados da contabilidade. A ferramenta deve minimizar dúvidas e erros, tornando o processo rápido e intuitivo.
+
+**Estrutura da Planilha:**
+
+A macro deverá criar uma nova pasta de trabalho (ou novas abas em uma existente) com as seguintes características:
+
+---
+
+#### **Aba 1: "Coleta de Dados - Configuração Ponto-Folha"**
+
+Esta aba deve ser a *principal interface de preenchimento*. Seu design deve ser intuitivo, com validações e elementos visuais que facilitem a inserção de dados.
+
+**Design e Usabilidade (Foco em "Fácil Uso"):**
+
+*   **Layout Limpo e Organizado:** Utilize cores suaves, espaçamento adequado e bordas para agrupar visualmente cada seção (Layout, Códigos de Eventos, Empresa, etc.).
+*   **Instruções Claras:** Pequenas instruções ou dicas de preenchimento ao lado de cada campo, quando necessário.
+*   **Cabeçalho da Aba:** Incluir o título "Coleta de Dados - Configuração Ponto-Folha" e uma breve descrição do objetivo da aba.
+*   **Progressão Guiada:** As seções devem seguir a ordem do manual, incentivando o preenchimento sequencial.
+*   **Validação de Dados:** Onde apropriado (ex: garantir que códigos sejam numéricos, que seleções sejam feitas).
+
+**Componentes e Interação (detalhamento por seção):**
+
+##### **1. Informações da Empresa (Para Contexto do Relatório)**
+
+*   **Título:** "Dados da Empresa"
+*   **Campos de Preenchimento Obrigatórios:**
+    *   `Nome da Empresa:` (Campo de texto livre)
+    *   `CNPJ:` (Campo de texto, com sugestão de formato XX.XXX.XXX/XXXX-XX)
+    *   `Responsável pelo Preenchimento:` (Campo de texto livre)
+    *   `Data do Preenchimento:` (Campo de data, preenchido automaticamente com a data atual ao abrir ou ao gerar o relatório, mas permitindo edição).
+
+##### **2. Layout do Arquivo de Importação**
+
+*   **Título:** "1. Layout do Arquivo de Importação"
+*   **Campo Interativo:**
+    *   `O Layout oficial do sistema da folha de pagamento foi obtido?`
+        *   **( ) Sim** (Habilitar campo opcional para `Localização do Layout (Ex: Anexo, Pasta X, Manual Y):`)
+        *   **( ) Não** (Sugestão: "Por favor, contate a contabilidade para obter o manual técnico ou modelo oficial.")
+*   **Instrução:** "A seguir, serão solicitados os códigos de eventos (rubricas) usados na folha."
+
+##### **3. Códigos de Eventos da Folha (Rubricas)**
+
+*   **Título:** "2. Códigos de Eventos da Folha (Rubricas)"
+*   **Tabela de Preenchimento Fácil:**
+    *   Criar uma tabela com duas colunas: "Evento" (fixo) e "Código na Folha" (campo de preenchimento).
+    *   **Eventos Fixos:**
+        *   Hora Extra 50%
+        *   Hora Extra 75%
+        *   Hora Extra 80%
+        *   Hora Extra 100%
+        *   Hora Extra 120%
+        *   Horas Faltas
+    *   **Outros Percentuais de Horas Extras:**
+        *   `Possui outros percentuais de hora extra a exportar?`
+            *   **( ) Sim** (Habilitar uma pequena tabela para `Percentual (%)`, `Código do Evento`. Pré-definir 3 linhas para preenchimento, com um botão `+ Adicionar Mais` para adicionar linhas dinamicamente, se necessário. Se "Não", esta tabela fica oculta/desabilitada).
+            *   **( ) Não**
+
+##### **4. Códigos de Empresa no Sistema Folha**
+
+*   **Título:** "3. Código da Empresa no Sistema da Folha"
+*   **Campo de Preenchimento:**
+    *   `Código da Empresa no sistema folha:` (Campo de texto/numérico)
+
+##### **5. Formato das Horas no Arquivo**
+
+*   **Título:** "4. Formato das Horas no Arquivo"
+*   **Seleção Única (Radio Buttons):**
+    *   `( ) Centesimal (minutos de 0 a 100)`
+    *   `( ) Sexagesimal (minutos de 0 a 60, formato hora:minuto)`
+    *   **Observação:** Apenas uma opção pode ser selecionada.
+
+##### **6. Exportar Adicional Noturno?**
+
+*   **Título:** "5. Exportar Adicional Noturno?"
+*   **Seleção e Campo Condicional:**
+    *   `( ) Sim`
+    *   `( ) Não`
+    *   Se "Sim", habilitar o campo: `Código do evento para Adicional Noturno:`
+    *   Se "Não", o campo de código fica desabilitado/oculto.
+
+##### **7. Exportar Evento de Atestado?**
+
+*   **Título:** "6. Exportar Evento de Atestado?"
+*   **Seleção e Campo Condicional:**
+    *   `( ) Sim`
+    *   `( ) Não`
+    *   Se "Sim", habilitar o campo: `Código do evento para Atestado:`
+    *   Se "Não", o campo de código fica desabilitado/oculto.
+
+##### **8. Relação de Funcionários Ativos**
+
+*   **Título:** "7. Relação de Funcionários Ativos"
+*   **Campo de Preenchimento/Confirmação:**
+    *   `Status do envio da lista atualizada (Nome, Matrícula, CPF opcional):` (Campo de texto livre ou dropdown com opções como "Enviada", "Aguardando", "Não aplicável").
+    *   `Observações sobre a lista:` (Campo de texto livre para detalhes adicionais).
+
+##### **9. Possui Outros Eventos a Exportar?**
+
+*   **Título:** "8. Possui Outros Eventos a Exportar?"
+*   **Seleção e Tabela Condicional:**
+    *   `( ) Sim`
+    *   **( ) Não**
+    *   Se "Sim", habilitar uma tabela com colunas `Código` e `Descrição`. Pré-definir 3 linhas para preenchimento, com um botão `+ Adicionar Mais` para adicionar linhas dinamicamente, se necessário.
+    *   Se "Não", a tabela fica oculta/desabilitada.
+
+##### **10. Exportar Banco de Horas?**
+
+*   **Título:** "9. Exportar Banco de Horas?"
+*   **Seleção e Campos Condicionais:**
+    *   **( ) Sim**
+    *   **( ) Não**
+    *   Se "Sim", habilitar os campos:
+        *   `Código do evento para Saldo POSITIVO a pagar:`
+        *   `Código do evento para Saldo NEGATIVO a descontar:`
+    *   Se "Não", os campos de código ficam desabilitados/ocultos.
+
+##### **Botões de Ação na Aba "Coleta de Dados":**
+
+*   **`Gerar Relatório para Consultor`**: Este botão deve acionar a macro para criar/atualizar a aba "Relatório para Consultor". Antes de gerar, a macro deve fazer uma validação rápida dos campos obrigatórios e alertar o usuário sobre dados faltantes.
+*   **`Limpar Formulário`**: Zera todos os campos de preenchimento, exceto os dados da empresa.
+
+---
+
+#### **Aba 2: "Relatório para Consultor"**
+
+Esta aba será **gerada e preenchida automaticamente** pela macro com base nos dados da "Coleta de Dados". Ela deve ser formatada de maneira profissional e **não editável** pelo usuário (macro deve proteger a aba), sendo um documento final para envio.
+
+**Design e Conteúdo do Relatório:**
+
+*   **Título:** "RELATÓRIO DE CONFIGURAÇÃO - EXPORTAÇÃO PONTO PARA FOLHA"
+*   **Dados da Empresa:**
+    *   `Empresa:` (Nome da Empresa da aba de coleta)
+    *   `CNPJ:` (CNPJ da aba de coleta)
+    *   `Gerado por:` (Responsável pelo Preenchimento)
+    *   `Data de Geração:` (Data do Preenchimento/Geração)
+*   **Estrutura Seguindo as Seções do Manual:**
+    *   Apresentar cada seção do manual como um tópico no relatório.
+    *   Para cada tópico, listar de forma clara a decisão ou o dado coletado.
+
+    *Exemplos de como cada seção deve aparecer no relatório:*
+
+    *   **1. Layout do Arquivo de Importação:**
+        *   "Layout oficial do sistema da folha de pagamento obtido: [Sim/Não]"
+        *   "Localização do Layout: [Valor preenchido, se 'Sim']"
+
+    *   **2. Códigos de Eventos da Folha (Rubricas):**
+        *   `Hora Extra 50%: [Código]`
+        *   `Hora Extra 75%: [Código]`
+        *   `Hora Extra 80%: [Código]`
+        *   `Hora Extra 100%: [Código]`
+        *   `Hora Extra 120%: [Código]`
+        *   `Horas Faltas: [Código]`
+        *   **Outros Percentuais de Horas Extras:**
+            *   "Outros percentuais a exportar: [Sim/Não]"
+            *   Se "Sim", apresentar uma tabela formatada:
+<table class="data-table">
+  <thead>
+    <tr>
+      <th scope="col">Percentual (%)</th>
+      <th scope="col">Código do Evento</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Valor]</td>
+      <td>[Valor]</td>
+    </tr>
+    <!-- ... outras linhas preenchidas ... -->
+  </tbody>
+</table>
+
+    *   **3. Código da Empresa no Sistema Folha:**
+        *   "Código da Empresa no sistema folha: [Valor]"
+
+    *   **4. Formato das Horas no Arquivo:**
+        *   "Formato Selecionado: [Centesimal/Sexagesimal]"
+
+    *   **5. Exportar Adicional Noturno?:**
+        *   "Exportar Adicional Noturno: [Sim/Não]"
+        *   "Código do evento (se Sim): [Valor]"
+
+    *   **6. Exportar Evento de Atestado?:**
+        *   "Exportar Evento de Atestado: [Sim/Não]"
+        *   "Código do evento (se Sim): [Valor]"
+
+    *   **7. Relação de Funcionários Ativos:**
+        *   "Status do envio da lista de funcionários: [Valor]"
+        *   "Observações sobre a lista: [Valor]"
+
+    *   **8. Possui Outros Eventos a Exportar?:**
+        *   "Outros eventos a exportar: [Sim/Não]"
+        *   Se "Sim", apresentar uma tabela formatada:
+<table class="data-table">
+  <thead>
+    <tr>
+      <th scope="col">Código</th>
+      <th scope="col">Descrição</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Valor]</td>
+      <td>[Valor]</td>
+    </tr>
+    <!-- ... outras linhas preenchidas ... -->
+  </tbody>
+</table>
+
+    *   **9. Exportar Banco de Horas?:**
+        *   "Exportar Banco de Horas: [Sim/Não]"
+        *   "Código Saldo POSITIVO (se Sim): [Valor]"
+        *   "Código Saldo NEGATIVO (se Sim): [Valor]"
+
+*   **Observação Final:** Adicionar uma frase como: "Este relatório foi gerado automaticamente com base nas informações fornecidas na aba 'Coleta de Dados'. Favor revisar e utilizar para a configuração do sistema BMA Ponto."
+
+**Funcionalidades da Macro:**
+
+1.  **Criação/Estruturação:** Ao ser executada pela primeira vez (ou por um botão "Iniciar Configuração"), a macro deve criar e formatar as duas abas conforme descrito.
+2.  **População Automática:** O botão `Gerar Relatório para Consultor` na aba "Coleta de Dados" deve:
+    *   Ler todos os dados da aba "Coleta de Dados".
+    *   Preencher a aba "Relatório para Consultor" com essas informações, formatando-as conforme o layout de relatório.
+    *   Proteger a aba "Relatório para Consultor" para evitar edições acidentais após a geração.
+3.  **Validação Inteligente:** Antes de gerar o relatório, verificar se os campos marcados como "Sim" possuem seus respectivos códigos preenchidos. Caso contrário, exibir uma mensagem de alerta clara para o usuário, indicando qual informação está faltando e impedindo a geração do relatório até que seja corrigido.
+4.  **Interatividade Aprimorada:**
+    *   Utilizar *Option Buttons* para as seleções "Sim/Não" e "Centesimal/Sexagesimal".
+    *   Usar *Data Validation* (Validação de Dados) para campos que podem ter um conjunto limitado de opções.
+    *   Lógica condicional (VBA) para **ocultar/exibir ou habilitar/desabilitar campos** de texto/tabelas dependendo da seleção "Sim/Não" do usuário (ex: se "Não" exportar Adicional Noturno, o campo do código deve sumir ou ficar cinza e inativo).
+5.  **Limpeza:** O botão `Limpar Formulário` deve esvaziar todos os campos de entrada na aba "Coleta de Dados", retornando-os ao estado inicial.
+6.  **Proteção:** A aba "Coleta de Dados" pode ter células de preenchimento liberadas e o restante protegido para evitar alteração acidental da estrutura.
+
